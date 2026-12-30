@@ -7,7 +7,7 @@ import { MemoryGridBackground } from "@/components/ui/MemoryGridBackground";
 import { HUDDecorations } from "@/components/ui/HUDDecorations";
 import { MemoryTimelineCarousel } from "@/components/ui/MemoryTimelineCarousel";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-import { portfolioData } from "@/data/portfolio";
+import { profile } from "@/data/portfolio";
 
 // Stable UID derived from name length — purely decorative
 function stableUID(name: string): string {
@@ -20,8 +20,7 @@ export function MemoryArchive() {
   const rootRef = useRef<HTMLElement>(null);
   const reducedMotion = usePrefersReducedMotion();
 
-  const { profile } = portfolioData;
-  const handle = profile.shortName || profile.name;
+  const handle = profile.name;
   const uid = stableUID(profile.name);
 
   // Parallax: pointer drives CSS variables on the section root

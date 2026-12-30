@@ -1,0 +1,732 @@
+/* Homepage only. /memory-archive has its own root layout and stylesheet. */
+
+:root {
+  --night: #0a1330;
+  --track: #1c2b58;
+  --peach: #f3bd9a;
+  --ivory: #f4f1ea;
+  --muted: #b4bfd8;
+  --faded: #7f93c2;
+  --edge: clamp(20px, 5vw, 72px);
+  --content: 1296px;
+  --gutter: max(var(--edge), (100vw - var(--content)) / 2);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  background: var(--night);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  position: relative;
+  z-index: 0;
+  overflow-x: clip;
+  color: var(--ivory);
+  font: 500 1.1875rem / 1.6 var(--font-text), sans-serif;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--peach);
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--peach);
+  color: var(--night);
+}
+
+h1,
+h2,
+h3,
+.episode,
+.names,
+.gauge-label strong {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+h2 {
+  font-size: clamp(2.35rem, 4.4vw, 3.9rem);
+}
+
+h3 {
+  font-size: clamp(1.55rem, 2.3vw, 2.05rem);
+}
+
+.skip {
+  position: absolute;
+  z-index: 10;
+  top: -80px;
+  left: 20px;
+  padding: 10px 16px;
+  background: var(--ivory);
+  color: var(--night);
+  font-weight: 700;
+}
+
+.skip:focus {
+  top: 16px;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 10%;
+  background: linear-gradient(rgb(10 19 48 / 0), var(--night));
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  /* the painting's own colours, until it has loaded */
+  background: linear-gradient(#060a1c, #0d1a3e 28%, #17305c 50%, #2f4a78 66%, #8b6d86 80%, #e09a7c);
+}
+
+.layer {
+  position: absolute;
+  inset: -2% -3%;
+  will-change: transform;
+}
+
+.layer img {
+  object-fit: cover;
+  object-position: 50% 10%;
+}
+
+.layer-far img {
+  animation: drift 46s ease-in-out infinite alternate;
+}
+
+.layer-near img {
+  animation: drift 34s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-0.9%);
+  }
+  to {
+    transform: translateX(0.9%);
+  }
+}
+
+.comet {
+  position: absolute;
+  top: 17%;
+  left: 29%;
+  width: min(30vw, 420px);
+  height: 26px;
+  margin-left: calc(-1 * min(30vw, 420px));
+  transform: rotate(21.7deg);
+  transform-origin: 100% 50%;
+  background: linear-gradient(90deg, rgb(150 195 255 / 0), rgb(175 212 255 / 0.75));
+  clip-path: polygon(0 0, 100% 44%, 100% 56%, 0 100%);
+  filter: blur(1.5px);
+  animation: comet 15s ease-in infinite;
+}
+
+@keyframes comet {
+  0% {
+    opacity: 0;
+    transform: rotate(21.7deg) translateX(-34vw);
+  }
+  8% {
+    opacity: 1;
+  }
+  16%,
+  100% {
+    opacity: 0;
+    transform: rotate(21.7deg) translateX(26vw);
+  }
+}
+
+.town {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 100%;
+  aspect-ratio: 1920 / 900;
+  overflow: visible;
+  transform: translateX(-50%);
+}
+
+.layer-town {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.town-lights {
+  animation: lights 7s ease-in-out infinite alternate;
+}
+
+@keyframes lights {
+  from {
+    opacity: 0.55;
+  }
+}
+
+.nav {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  display: flex;
+  gap: clamp(18px, 2.8vw, 40px);
+  padding: 22px var(--gutter);
+  font-weight: 700;
+}
+
+.nav a {
+  padding: 10px 0;
+  white-space: nowrap;
+}
+
+.nav-email {
+  margin-left: auto;
+  color: var(--peach);
+}
+
+.hero-title {
+  position: absolute;
+  z-index: 2;
+  inset: 35% 0 auto;
+  will-change: transform, opacity;
+}
+
+/* Darkens the sky behind the name; a text-shadow would fall on the neighbouring letters. */
+.hero-title::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12% 0 -18%;
+  background: radial-gradient(closest-side, rgb(10 19 48 / 0.5), rgb(10 19 48 / 0));
+}
+
+.word,
+.letter {
+  display: inline-block;
+}
+
+.word {
+  white-space: nowrap;
+}
+
+.word + .word {
+  margin-left: 0.24em;
+}
+
+.letter {
+  animation: letter 1.3s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 45ms + 0.15s) both;
+}
+
+@keyframes letter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.5em, 0);
+  }
+}
+
+.hero-ja {
+  animation: soften 1.6s ease-out 0.1s both;
+}
+
+.hero-role {
+  animation: soften 1.6s ease-out 0.85s both;
+}
+
+@keyframes soften {
+  from {
+    opacity: 0;
+  }
+}
+
+.hero-ja {
+  margin-right: -0.5em;
+  color: var(--peach);
+  font-size: clamp(0.95rem, 1.4vw, 1.4rem);
+  font-weight: 800;
+  letter-spacing: 0.5em;
+}
+
+h1 {
+  margin-top: 6px;
+  font-size: min(8.2vw, 17svh, 168px);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero-role {
+  margin-top: 10px;
+  font-size: clamp(1.15rem, 1.75vw, 1.9rem);
+  font-weight: 700;
+  text-shadow: 0 0 8px rgb(10 19 48 / 0.8), 0 0 22px var(--night);
+}
+
+/* ---------- Scroll reveals (classes set by PageMotion) ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+}
+
+.names .reveal {
+  transform: translate3d(-7vw, 0, 0);
+}
+
+.names .reveal:nth-child(even) {
+  transform: translate3d(7vw, 0, 0);
+}
+
+.reveal.shown {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s ease-out, transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media print {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  position: relative;
+  overflow-x: clip; /* project names slide in from the sides */
+  padding: clamp(92px, 9vw, 130px) var(--gutter) 0;
+}
+
+/* A faint cloudscape behind the section, faded out at both ends. */
+.night::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -40px 0 -160px;
+  background:
+    linear-gradient(
+      var(--night),
+      rgb(10 19 48 / 0.84) 7%,
+      rgb(10 19 48 / 0.5) 15%,
+      rgb(10 19 48 / 0.16) 23%,
+      rgb(10 19 48 / 0) 30%,
+      rgb(10 19 48 / 0) 66%,
+      rgb(10 19 48 / 0.16) 74%,
+      rgb(10 19 48 / 0.5) 82%,
+      rgb(10 19 48 / 0.84) 91%,
+      var(--night)
+    ),
+    url("/scene/night.webp") center / cover;
+}
+
+.lead {
+  max-width: 35em;
+  margin-top: 18px;
+  color: var(--muted);
+}
+
+.muted {
+  max-width: 36em;
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.episodes {
+  display: grid;
+  gap: 88px;
+  margin-top: 70px;
+}
+
+.episodes > li,
+.skills > div {
+  display: grid;
+  grid-template-columns: minmax(0, 26%) minmax(0, 1fr);
+  gap: 40px;
+}
+
+.episode {
+  color: var(--faded);
+  font-size: 1.75rem;
+  line-height: 1.3;
+}
+
+.period {
+  margin-top: 12px;
+  color: var(--peach);
+  font-weight: 700;
+}
+
+.episodes > li:first-child .episode {
+  color: var(--peach);
+  font-size: clamp(2rem, 3.1vw, 2.8rem);
+}
+
+.episodes > li:first-child h3 {
+  font-size: clamp(3.25rem, 5.2vw, 4.7rem);
+  line-height: 1;
+}
+
+.work {
+  max-width: 50em;
+  margin-top: 24px;
+}
+
+.work h4 {
+  margin-bottom: 8px;
+  font-size: 1.1875rem;
+  font-weight: 800;
+}
+
+.work ul {
+  display: grid;
+  gap: 8px;
+  padding-left: 1.15em;
+  list-style: disc;
+  color: var(--muted);
+}
+
+.work li::marker {
+  color: var(--peach);
+}
+
+.episodes > li:first-child .work ul {
+  color: var(--ivory);
+  font-size: 1.35rem;
+}
+
+.stack {
+  max-width: 50em;
+  margin-top: 22px;
+  font-weight: 700;
+}
+
+.education {
+  margin: 62px 0 0 calc(26% + 40px);
+  color: var(--muted);
+}
+
+.names {
+  margin-top: 56px;
+  font-size: min(6.7vw, 97px);
+  line-height: 1.16;
+}
+
+.names li:nth-child(even) {
+  color: var(--peach);
+  text-align: right;
+}
+
+.gauge {
+  margin-top: 110px;
+}
+
+.gauge-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.gauge-label strong {
+  color: var(--ivory);
+  font-size: 2.5rem;
+}
+
+.gauge-bar {
+  height: 44px;
+  margin-top: 22px;
+  overflow: hidden;
+  background: var(--track);
+  clip-path: polygon(20px 0, 100% 0, calc(100% - 20px) 100%, 0 100%);
+}
+
+.gauge-bar div {
+  height: 100%;
+  background: linear-gradient(90deg, #e79a83, #f8d2a4);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 100%, 0 100%);
+  transition: transform 1.8s cubic-bezier(0.65, 0, 0.2, 1) 0.25s;
+}
+
+.others {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(32px, 4.5vw, 64px);
+  margin-top: 90px;
+}
+
+.skills {
+  display: grid;
+  gap: 24px;
+  margin-top: 52px;
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.skills dt {
+  color: var(--peach);
+}
+
+/* ---------- Ending ---------- */
+
+.ending {
+  position: relative;
+  isolation: isolate;
+  /* taller than the screen: the extra part is the night turning into morning */
+  min-height: 135vh;
+  min-height: max(945px, 135svh);
+  margin-top: 60px;
+  padding: max(430px, 59svh) var(--edge) 0;
+  overflow: hidden;
+  text-align: center;
+  text-shadow: 0 2px 26px #17305c, 0 0 10px rgb(23 48 92 / 0.6);
+}
+
+.ending-sky {
+  position: absolute;
+  z-index: -2; /* under the fade in .ending::before */
+  inset: 0;
+  background: #1c3a66; /* the top of the painting, continued upwards */
+  will-change: transform;
+}
+
+.ending-sky::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 100vh;
+  height: max(700px, 100svh);
+  background: url("/scene/dawn.webp") center / cover;
+  -webkit-mask: linear-gradient(transparent, rgb(0 0 0 / 0.5) 16%, #000 34%);
+  mask: linear-gradient(transparent, rgb(0 0 0 / 0.5) 16%, #000 34%);
+}
+
+.ending::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 85svh;
+  /* a smoothstep fade: with plain two-stop gradients the edges of the band stay visible */
+  background: linear-gradient(
+    rgb(10 19 48 / 1.000) 0.0%,
+    rgb(10 19 48 / 0.980) 8.3%,
+    rgb(10 19 48 / 0.926) 16.7%,
+    rgb(10 19 48 / 0.844) 25.0%,
+    rgb(10 19 48 / 0.741) 33.3%,
+    rgb(10 19 48 / 0.624) 41.7%,
+    rgb(10 19 48 / 0.500) 50.0%,
+    rgb(10 19 48 / 0.376) 58.3%,
+    rgb(10 19 48 / 0.259) 66.7%,
+    rgb(10 19 48 / 0.156) 75.0%,
+    rgb(10 19 48 / 0.074) 83.3%,
+    rgb(10 19 48 / 0.020) 91.7%,
+    rgb(10 19 48 / 0.000) 100.0%
+  );
+}
+
+.ending h2 {
+  font-size: min(7.2vw, 112px);
+}
+
+.ending-email {
+  display: inline-block;
+  margin-top: 22px;
+  border-bottom: 3px solid;
+  font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+  font-weight: 800;
+}
+
+.ending-email:hover {
+  color: var(--peach);
+  text-decoration: none;
+}
+
+.ending-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 36px;
+  margin-top: 20px;
+  font-weight: 700;
+}
+
+.ending-links a {
+  display: inline-block;
+  padding: 8px 0;
+}
+
+/* ---------- Phones and small tablets ---------- */
+
+@media (max-width: 760px) {
+  body {
+    font-size: 1.0625rem;
+  }
+
+  .nav {
+    gap: clamp(12px, 5vw, 24px);
+    padding-block: 14px;
+    font-size: clamp(0.85rem, 4vw, 0.95rem);
+  }
+
+  /* the moon sits right behind it */
+  .nav-email {
+    color: var(--ivory);
+    text-shadow: 0 0 6px var(--night), 0 0 14px var(--night);
+  }
+
+  .layer {
+    inset: -7% -3% -1%;
+  }
+
+  .layer img {
+    object-position: 64% 0;
+  }
+
+  .comet {
+    top: 12%;
+    left: 40%;
+  }
+
+  .town {
+    height: 80%;
+    transform: translateX(-46.9%);
+  }
+
+  .hero-title {
+    inset: 27% 0 auto;
+  }
+
+  h1 {
+    font-size: min(17vw, 10.6svh);
+    line-height: 1.06;
+    /* one word a line */
+    width: min-content;
+    margin-inline: auto;
+    white-space: normal;
+  }
+
+  .word {
+    display: block;
+  }
+
+  .word + .word {
+    margin-left: 0;
+  }
+
+  .hero-role {
+    margin-top: 8px;
+    text-shadow: 0 0 8px var(--night), 0 0 18px var(--night), 0 0 30px var(--night);
+  }
+
+  .episodes {
+    gap: 48px;
+    margin-top: 44px;
+  }
+
+  .episodes > li {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .episode {
+    font-size: 1.35rem;
+  }
+
+  .work h4 {
+    font-size: 1.0625rem;
+  }
+
+  .episodes > li:first-child .work ul {
+    font-size: 1.125rem;
+  }
+
+  .education {
+    margin-left: 0;
+  }
+
+  .names {
+    margin-top: 36px;
+    font-size: min(8.3vw, 60px);
+    line-height: 1.35;
+  }
+
+  .gauge {
+    margin-top: 72px;
+  }
+
+  .gauge-bar {
+    height: 30px;
+  }
+
+  .others {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-top: 60px;
+  }
+
+  .skills > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .ending {
+    margin-top: 40px;
+  }
+
+  .ending h2 {
+    font-size: 13vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

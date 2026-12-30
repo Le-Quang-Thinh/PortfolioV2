@@ -1,6 +1,6 @@
 # LÊ QUANG THỊNH
 
-**Senior Frontend Developer | OTT & Smart TV Platforms | React, TypeScript**
+**Full-stack & DevOps Developer | Game Servers & APIs, OTT & Smart TV | Node.js, PHP, React, TypeScript**
 
 Ho Chi Minh City, Vietnam · +84 915 955 629 · lethinh02411@gmail.com
 [LinkedIn](https://www.linkedin.com/in/le-thinh-b20342196) · [GitHub](https://github.com/Le-Quang-Thinh) · [Portfolio](https://thinh-le-portfolio.vercel.app)
@@ -9,7 +9,7 @@ Ho Chi Minh City, Vietnam · +84 915 955 629 · lethinh02411@gmail.com
 
 ## PROFESSIONAL SUMMARY
 
-Senior Frontend Developer with 6+ years building OTT streaming platforms across Web, Smart TV (LG WebOS, Samsung Tizen, VIZIO) and Chromecast. Co-architected 4 Smart TV apps from scratch — all published to TV stores. Built 4 multi-tenant web platforms and a CMS from scratch as initial sole developer. Cut bundle size by 80%+ (80MB → 12MB) and resolved critical memory/performance issues on legacy devices (Chrome 38+). Comfortable operating as both an independent contributor and a collaborative team member in fast-paced, product-driven environments.
+Full-stack developer at G4M, a game company, managing servers and building the API applications behind the games. Before that, 6+ years building OTT streaming platforms across Web, Smart TV (LG WebOS, Samsung Tizen, VIZIO) and Chromecast. Co-architected 4 Smart TV apps from scratch — all published to TV stores. Built 4 multi-tenant web platforms and a CMS from scratch as initial sole developer. Cut bundle size by 80%+ (80MB → 12MB) and resolved critical memory/performance issues on legacy devices (Chrome 38+). Comfortable operating as both an independent contributor and a collaborative team member in fast-paced, product-driven environments.
 
 ---
 
@@ -22,7 +22,7 @@ Senior Frontend Developer with 6+ years building OTT streaming platforms across 
 | **Streaming & TV** | HLS/DASH Adaptive Streaming, DRM (Widevine/FairPlay), Chromecast, LG WebOS, Samsung Tizen, VIZIO SmartCast |
 | **State & Testing** | Redux, Context API, XState, Cypress (E2E), Chrome Lighthouse |
 | **UI / Styling** | Tailwind CSS, Material UI (MUI), Styled Components, Responsive Design, 10-foot UI |
-| **DevOps & Tools** | Git, GitLab CI/CD, Docker, Webpack, Babel, AWS S3, Vercel |
+| **DevOps & Tools** | Nginx, Git, GitLab CI/CD, Docker, Webpack, Babel, AWS S3, Vercel |
 | **Integration** | Firebase, Mux, Google Analytics/GTM, OneSignal, Google DFP Ads, Stripe, PayPal, MoMo |
 | **AI & Productivity** | Claude AI, AI-assisted code analysis & debugging, prompt engineering |
 
@@ -30,8 +30,16 @@ Senior Frontend Developer with 6+ years building OTT streaming platforms across 
 
 ## WORK EXPERIENCE
 
+### Full-stack Developer — G4M
+**Jul 2026 – Present** · Game company
+
+- Manage servers and build the API applications behind the games, using Nginx, Docker, PHP, Node.js and SQL.
+- Run player gift campaigns through Facebook's developer platform.
+
+---
+
 ### Senior Frontend Developer — Youthdev Company
-**Apr 2022 – Present** · Smart TV & OTT — Co-architect of TV applications across 3 platforms
+**Apr 2022 – Jul 2026** · Smart TV & OTT — Co-architect of TV applications across 3 platforms
 
 Co-architected and developed Smart TV applications from scratch with one other developer, delivering Netflix-like streaming experiences across LG, Samsung, VIZIO, and Chromecast.
 
